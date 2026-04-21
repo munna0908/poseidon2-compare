@@ -1,0 +1,18 @@
+# Rust build artifacts
+rust-vectors/target/
+
+# Nim build artifacts
+nimcache/
+nimbledeps/
+nim_vectors
+*.exe
+
+# Local clones of poseidon2 forks (now resolved via nimble)
+nim-poseidon2/
+nim-poseidon2-durability/
+
+# macOS
+.DS_Store
+
+# Claude
+.claude/
