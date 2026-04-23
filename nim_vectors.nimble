@@ -5,4 +5,4 @@ license     = "MIT"
 
 bin         = @["nim_vectors"]
 
-requires "https://github.com/durability-labs/nim-poseidon2#head"
+requires "https://github.com/logos-storage/nim-poseidon2-bn254#9a143870ad1a7be1455ef27923c2eda7bfa994a4"

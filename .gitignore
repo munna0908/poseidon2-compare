@@ -16,3 +16,7 @@ nim-poseidon2-durability/
 
 # Claude
 .claude/
+nimble.develop
+nimble.paths
+
+deps/
