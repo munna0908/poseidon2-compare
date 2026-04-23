@@ -3,11 +3,11 @@ import std/strutils as su
 import poseidon2
 import poseidon2/types
 import poseidon2/sponge
-import poseidon2/compress
+import poseidon2/compress as c 
 import constantine/math/arithmetic
 import constantine/math/io/io_bigints
 import constantine/math/io/io_fields
-import ./hasher.nim 
+import ./hasher.nim
 
 proc toHexStr(f: F): string =
   ## Canonical big-endian hex (lowercase, 64 chars, no "0x" prefix).
@@ -40,8 +40,8 @@ proc big(s: string): F =
 
 when isMainModule:
   let bigVal = "123456789012345678901234567890"
-
-
+  echo "######### Poseidon Hasher with zero initial state #########"
+  
   show "digest([0])",       Poseidon2Hasher.digest(@[fr(0)])
   show "digest([1])",       Poseidon2Hasher.digest(@[fr(1)])
   show "digest([2])",       Poseidon2Hasher.digest(@[fr(2)])
@@ -52,5 +52,19 @@ when isMainModule:
   show "compress(0,0)",    Poseidon2Hasher.compress(fr(0), fr(0))
   show "compress(1,2)",    Poseidon2Hasher.compress(fr(1), fr(2))
   show "compress(big,1)",  Poseidon2Hasher.compress(big(bigVal), fr(1))
+
+
+  echo "######### Sponge with non-zero initial state #########"
+  
+  show "digest([0])",       Sponge.digest(@[fr(0)])
+  show "digest([1])",       Sponge.digest(@[fr(1)])
+  show "digest([2])",       Sponge.digest(@[fr(2)])
+  show "digest([0,1,2])",   Sponge.digest(@[fr(0), fr(1), fr(2)])
+  show "digest([big])",     Sponge.digest(@[big(bigVal)])
+  show "digest([big,big])", Sponge.digest(@[big(bigVal), big(bigVal)])
+
+  show "compress(0,0)",    c.compression(fr(0), fr(0))
+  show "compress(1,2)",    c.compression(fr(1), fr(2))
+  show "compress(big,1)",  c.compression(big(bigVal), fr(1))
 
   echo toHexStr(fr(1))
